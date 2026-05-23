@@ -1,0 +1,32 @@
+{
+  "name": "regression-guard-action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub Action that catches LLM prompt regressions before they merge",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.ts -o dist --source-map --license licenses.txt",
+    "lint": "eslint src/",
+    "test": "tsc --noEmit && node --import tsx --test tests/*.test.ts",
+    "package": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/regression-guard/action"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "@actions/github": "^6.0.0",
+    "glob": "^10.0.0"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.38.1",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

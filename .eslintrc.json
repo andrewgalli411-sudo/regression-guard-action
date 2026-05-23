@@ -1,0 +1,6 @@
+{
+  "parser": "@typescript-eslint/parser",
+  "extends": ["eslint:recommended"],
+  "env": { "node": true, "es2022": true },
+  "rules": { "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }] }
+}

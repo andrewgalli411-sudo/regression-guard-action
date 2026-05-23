@@ -1,0 +1,46 @@
+name: 'regression.guard'
+description: 'Catch LLM prompt regressions before they merge to main. Runs your test suite against changed prompts and comments on the PR with pass/fail breakdown.'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  api-key:
+    description: 'regression.guard API key (create at https://prompt-regression-guard.vercel.app/dashboard/settings/api-keys)'
+    required: true
+  prompts:
+    description: 'Glob pattern for prompt files (e.g. "./prompts/*.txt", "src/lib/prompts/**/*.ts")'
+    required: true
+  test-suite-id:
+    description: 'ID of the test suite to run against (from regression.guard dashboard). Mutually exclusive with test-cases.'
+    required: false
+  test-cases:
+    description: 'Inline test cases as JSON array string. Mutually exclusive with test-suite-id.'
+    required: false
+  threshold:
+    description: 'Minimum pass rate percentage (0-100). If pass rate drops below this, action exits non-zero. Default: no threshold.'
+    required: false
+    default: '0'
+  fail-on-regression:
+    description: 'If true, exit non-zero on any regression vs baseline. Default: false.'
+    required: false
+    default: 'false'
+  api-url:
+    description: 'Override the regression.guard API base URL (for self-hosted). Defaults to https://prompt-regression-guard.vercel.app.'
+    required: false
+    default: 'https://prompt-regression-guard.vercel.app'
+  poll-timeout-seconds:
+    description: 'Max seconds to wait for a single CI run to complete. Default 600 (10 min).'
+    required: false
+    default: '600'
+outputs:
+  run-id:
+    description: 'The regression.guard run ID of the first (or only) prompt file'
+  pass-rate:
+    description: 'Aggregate pass rate percentage (0-100)'
+  view-url:
+    description: 'Direct link to the run report'
+  regressed-count:
+    description: 'Total regressions detected across all prompt files'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
